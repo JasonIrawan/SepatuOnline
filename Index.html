@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SneakerStore</title>
+    <link rel="stylesheet" href="Style.css">
+    <script src="Script.js" defer></script>
+</head>
+<body>
+    <header class="nav" id="nav">
+        <a href="#beranda">
+            <h1>Sneaker<span>Store</span></h1>
+        </a>
+
+        <nav class="menu">
+            <a href="#beranda">Beranda</a>
+            <a href="#produk">Produk</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+
+        <a href="Keranjang.html" class="keranjang" id="keranjang">Keranjang<span id="jumlah">0</span></a>
+    </header>
+
+    <section class="beranda" id="beranda">
+        <h2>Selamat datang</h2>
+        <p>Jelajahi koleksi kami</p>
+        <a href="#produk" class="btn">Jelajahi</a>
+    </section>
+
+    <main class="produk" id="produk">
+        <h2>Produk Kami</h2>
+        <div class="produk-list">
+            <article class="produk-item">
+                <img src="Jordan.jpg" alt="Sepatu Air Jordan">
+                <h3>Air Jordan</h3>
+                <p>Harga: Rp 1.000.000</p>
+                <button type="button" class="add-to-cart" data-name="Air Jordan" data-price="1000000">Tambah ke keranjang</button>
+            </article>
+            <article class="produk-item">
+                <img src="download (1).jpg" alt="Sepatu Sneaker Biru">
+                <h3>Sepatu Sneaker Biru</h3>
+                <p>Harga: Rp 1.100.000</p>
+                <button type="button" class="add-to-cart" data-name="Sepatu Sneaker Biru" data-price="1100000">Tambah ke keranjang</button>
+            </article>
+            <article class="produk-item">
+                <img src="download (2).jpg" alt="Sepatu Sneaker Putih">
+                <h3>Sepatu Sneaker Putih</h3>
+                <p>Harga: Rp 1.200.000</p>
+                <button type="button" class="add-to-cart" data-name="Sepatu Sneaker Putih" data-price="1200000">Tambah ke keranjang</button>
+            </article>
+        </div>
+    </main>
+
+    <section class="kontak" id="kontak">
+        <div>
+            <h2>Hubungi Kontak Kami</h2>
+            <p>Jika ada pertanyaan</p>
+        </div>
+
+        <div>
+            <a class="email" href="mailto:ahdbjf@gmail.com">Email: ahdbjf@gmail.com</a>
+            <a class="nohp" href="https://wa.me/908549250">No Whatsapp: 908549250</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 SneakerStore. All rights reserved.</p>
+    </footer>
+</body>
+</html>

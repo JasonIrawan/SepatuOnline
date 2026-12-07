@@ -1,0 +1,659 @@
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+    scroll-behavior: smooth;
+}
+
+section[id],
+main[id] {
+    scroll-margin-top: 84px;
+}
+
+:root {
+    --primary-color: #040962;
+    --secondary-color: #2e2e2e;
+    --background-color: #000e3d;
+    --font-color: #fff;
+    --black: #000;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--font-color);
+    line-height: 1.6;
+}
+
+/* Header - Glassmorphism */
+.nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 12px 5%;
+    background: rgba(152, 152, 152, 0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(7px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: background 0.3s ease;
+}
+
+.nav a {
+    text-decoration: none;
+}
+
+.nav h1 {
+    color: var(--primary-color);
+    font-size: 2rem;
+}
+
+.nav span {
+    color: var(--black);
+}
+
+.menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.menu a {
+    color: var(--black);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.menu a:hover {
+    color: var(--primary-color);
+}
+
+.keranjang {
+    justify-self: right;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.keranjang:hover {
+    color: #040962;
+}
+
+#jumlah {
+    background-color: var(--black);
+    color: var(--font-color);
+    border-radius: 50%;
+    padding: 2px 7px;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    margin: auto;
+}
+
+/* Main - Parallax & Progressive Blur */
+section {
+    padding: 30px 5%;
+}
+
+.beranda {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    min-height: 90vh;
+}
+
+.beranda::before {
+    content: "";
+    position: absolute;
+    background-image: url(Nike.jpg);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    inset: -20px;
+    filter: brightness(0.65);
+    z-index: -2;
+}
+
+.beranda::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 160px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 100%);
+    background: linear-gradient(to bottom, transparent, rgba(244, 245, 247, 0.85));
+    z-index: -1;
+    pointer-events: none;
+}
+
+.beranda h2 {
+    color: #fff;
+    font-size: 4.5rem;
+    margin-bottom: 16px;
+    text-align: center;
+    font-weight: bold;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.beranda p {
+    color: #f0f0f0;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 24px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.beranda a {
+    background: var(--background-color);
+    color: var(--font-color);
+    text-decoration: none;
+    border-radius: 6px;
+    margin: 0 auto;
+    font-weight: 600;
+    padding: 11px 24px;
+    transition: background 0.3s ease, color 0.3s ease, border 0.3s ease;
+}
+
+.beranda a:hover {
+    color: var(--black);
+    background: var(--font-color);
+    border: 1px solid var(--primary-color);
+}
+
+/* Produk - Tampilan Toko Online Modern */
+.produk {
+    background: #f4f5f7;
+    margin: 0 auto;
+    width: 100%;
+    padding: 60px 5%;
+}
+
+.produk h2 {
+    color: var(--black);
+    font-size: 2.5rem;
+    margin-bottom: 32px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.produk-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.produk-item {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    color: var(--black);
+    border: 1px solid #eaeaea;
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    overflow: hidden;
+}
+
+.produk-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.produk-item img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    display: block;
+}
+
+.produk-item h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--black);
+    margin: 0 0 6px;
+    text-align: left;
+}
+
+.produk-item p {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.add-to-cart {
+    margin-top: auto;
+    width: 100%;
+    background: var(--primary-color);
+    color: var(--font-color);
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.add-to-cart:hover {
+    background: #060e8a;
+}
+
+.add-to-cart:active {
+    transform: scale(0.98);
+}
+
+/* Skeleton Loading */
+.skeleton-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #eaeaea;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.skeleton-box {
+    background: linear-gradient(90deg, #ececec 25%, #f5f5f5 50%, #ececec 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s infinite linear;
+    border-radius: 8px;
+}
+
+.skeleton-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+}
+
+.skeleton-title {
+    height: 20px;
+    width: 75%;
+}
+
+.skeleton-price {
+    height: 18px;
+    width: 45%;
+}
+
+.skeleton-btn {
+    height: 42px;
+    width: 100%;
+    margin-top: auto;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Kontak */
+.kontak {
+    width: 100%;
+    padding: 40px 5%;
+    margin: 0 auto;
+}
+
+.kontak h2 {
+    text-align: left;
+    font-size: 3rem;
+}
+
+.kontak p {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+}
+
+.kontak a {
+    display: inline-block;
+    color: var(--font-color);
+    margin-right: 20px;
+    text-decoration: none;
+}
+
+.kontak a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    text-align: center;
+    font-size: 1rem;
+    padding: 20px 5%;
+}
+
+/* Halaman Keranjang */
+.cart-page {
+    min-height: 75vh;
+    padding: 40px 5%;
+    padding-top: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.cart-container {
+    margin-top: 8px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 820px;
+    background-color: #fff;
+    color: var(--black);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.cart-container h2 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px;
+    border: 1px solid #d9d9d9;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+}
+
+.cart-item img {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-info h3 {
+    font-size: 1.15rem;
+    color: var(--black);
+    margin-bottom: 2px;
+}
+
+.cart-item-info p {
+    font-size: 0.95rem;
+    color: var(--secondary-color);
+    margin-bottom: 2px;
+}
+
+.cart-item-info small {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.cart-item > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.qty-btn,
+.hapus-btn {
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: opacity 0.2s, background-color 0.2s;
+}
+
+.qty-btn {
+    width: 32px;
+    height: 32px;
+    background-color: var(--primary-color);
+    color: var(--font-color);
+    font-size: 1rem;
+}
+
+.qty-btn:hover,
+.hapus-btn:hover {
+    opacity: 0.88;
+}
+
+.hapus-btn {
+    padding: 7px 12px;
+    background-color: #c62828;
+    color: var(--font-color);
+    font-size: 0.9rem;
+    margin-left: 4px;
+}
+
+.cart-summary {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 2px solid #e5e5e5;
+}
+
+.cart-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+}
+
+.cart-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.cart-actions a {
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.cart-actions a:first-child {
+    background-color: #e0e0e0;
+    color: var(--black);
+}
+
+.cart-actions a:last-child {
+    background-color: var(--primary-color);
+    color: var(--font-color);
+}
+
+.cart-kosong {
+    text-align: center;
+    padding: 32px 16px;
+}
+
+.cart-kosong p {
+    margin-bottom: 14px;
+    font-size: 1.1rem;
+}
+
+.cart-kosong a {
+    display: inline-block;
+    text-decoration: none;
+    background-color: var(--primary-color);
+    color: var(--font-color);
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Halaman Konfirmasi */
+.konfirmasi-page {
+    padding-top: 48px;
+    padding-top: 36px;
+    min-height: 75vh;
+    padding: 100px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.konfirmasi-container {
+    position: relative;
+    z-index: 1;
+    margin: auto;
+    overflow: hidden;
+    width: 100%;
+    max-width: 820px;
+    background-color: #fff;
+    color: var(--black);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.konfirmasi-container h2 {
+    color: var(--primary-color);
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+.ringkasan-pesanan,
+.form-pembeli {
+    padding: 0;
+    margin-bottom: 24px;
+}
+
+.ringkasan-pesanan h3,
+.form-pembeli h3 {
+    font-size: 1.3rem;
+    color: var(--primary-color);
+    margin-bottom: 14px;
+}
+
+.checkout-list {
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--black);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--black);
+    background-color: #fff;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.cart-actions button {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: var(--font-color);
+    transition: opacity 0.2s;
+}
+
+.cart-actions button:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+    .beranda h2 {
+        font-size: 2.6rem;
+    }
+
+    .beranda p {
+        font-size: 1.15rem;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cart-item > div:last-child {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
