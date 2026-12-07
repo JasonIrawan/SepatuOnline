@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang - SneakerStore</title>
+    <link rel="stylesheet" href="Style.css">
+    <script src="cart.js" defer></script>
+</head>
+<body>
+    <header class="nav" id="nav">
+        <a href="Index.html#beranda">
+            <h1>Sneaker<span>Store</span></h1>
+        </a>
+
+        <nav class="menu">
+            <a href="Index.html#beranda">Beranda</a>
+            <a href="Index.html#produk">Produk</a>
+            <a href="Index.html#kontak">Kontak</a>
+        </nav>
+
+        <a href="Keranjang.html" class="keranjang" id="keranjang">Keranjang<span id="jumlah">0</span></a>
+    </header>
+
+    <main class="cart-page">
+        <div class="cart-container">
+            <h2>Keranjang belanja</h2>
+
+            <div id="cart-list" class="cart-list"></div>
+
+            <div class="cart-summary" id="cart-summary">
+                <div class="cart-summary-row">
+                    <span>Total item</span>
+                    <strong id="total-qty">0</strong>
+                </div>
+                <div class="cart-summary-row">
+                    <span>Total harga</span>
+                    <strong id="total-harga">Rp 0</strong>
+                </div>
+                <div class="cart-actions">
+                    <a href="Index.html#produk">Lanjut belanja</a>
+                    <a href="konfirmasi.html">Checkout</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 SneakerStore. All rights reserved.</p>
+    </footer>
+</body>
+</html>
