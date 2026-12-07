@@ -44,7 +44,7 @@ function renderKeranjang() {
 
     if (cart.length === 0) {
         cartListEl.innerHTML =
-            '<div class="cart-kosong"><p>Keranjang kamu masih kosong</p><a href="Index.html#produk">Lihat produk</a></div>';
+            '<div class="cart-kosong"><p>Keranjang kamu masih kosong</p><a href="index.html#produk">Lihat produk</a></div>';
         return;
     }
 
