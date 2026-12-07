@@ -37,7 +37,7 @@ function renderRingkasan() {
 
     if (cart.length === 0) {
         checkoutListEl.innerHTML =
-            '<div class="cart-kosong"><p>Keranjang kamu masih kosong.</p><a href="Index.html#produk">Lihat produk</a></div>';
+            '<div class="cart-kosong"><p>Keranjang kamu masih kosong.</p><a href="index.html#produk">Lihat produk</a></div>';
         if (btnPesan) btnPesan.disabled = true;
         return;
     }
@@ -76,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const cart = ambilKeranjang();
         if (cart.length === 0) {
             alert("Keranjang masih kosong. Silakan pilih produk terlebih dahulu.");
-            window.location.href = "Index.html#produk";
+            window.location.href = "index.html#produk";
             return;
         }
 
@@ -100,6 +100,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         localStorage.removeItem(CART_KEY);
-        window.location.href = "Index.html";
+        window.location.href = "index.html";
     });
 });
